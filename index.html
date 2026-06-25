@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TenangDulu.id — Yuk, Ngobrol Soal Mental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:        #7BA898;
+      --green-dark:   #4E7D6E;
+      --green-light:  #C8DDD8;
+      --lavender:     #C4B5D4;
+      --lavender-light:#EDE8F4;
+      --cream:        #FAF8F5;
+      --cream-dark:   #EEE9E0;
+      --charcoal:     #2D3142;
+      --charcoal-soft:#4A4E6B;
+      --text-muted:   #8A8EA8;
+      --white:        #FFFFFF;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --shadow-sm:    0 2px 12px rgba(0,0,0,0.06);
+      --shadow-md:    0 8px 32px rgba(0,0,0,0.10);
+      --shadow-lg:    0 20px 60px rgba(0,0,0,0.13);
+      --radius-sm:    10px;
+      --radius-md:    18px;
+      --radius-lg:    28px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(250,248,245,0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      height: 68px;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo img {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .nav-logo span { color: var(--green-dark); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal-soft);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-dark); }
+    .nav-cta {
+      background: var(--green-dark) !important;
+      color: var(--white) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--charcoal) !important; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #F5F2ED 0%, #EDE8F4 45%, #C8DDD8 100%);
+      z-index: 0;
+    }
+    .hero-blob {
+      position: absolute;
+      top: 5%; right: -8%;
+      width: 520px; height: 520px;
+      background: radial-gradient(ellipse, rgba(196,181,212,0.4) 0%, transparent 70%);
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      animation: breathe 7s ease-in-out infinite;
+      z-index: 0;
+    }
+    .hero-blob2 {
+      position: absolute;
+      bottom: 5%; left: -5%;
+      width: 350px; height: 350px;
+      background: radial-gradient(ellipse, rgba(123,168,152,0.25) 0%, transparent 70%);
+      border-radius: 40% 60% 45% 55%;
+      animation: breathe 9s ease-in-out infinite reverse;
+      z-index: 0;
+    }
+    @keyframes breathe {
+      0%,100% { transform: scale(1) rotate(0deg); }
+      50%      { transform: scale(1.08) rotate(4deg); }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 2rem 7rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.85);
+      border: 1.5px solid var(--green-light);
+      border-radius: 50px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 1.6rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.18;
+      color: var(--charcoal);
+      margin-bottom: 1.3rem;
+    }
+    .hero-title em { font-style: italic; color: var(--green-dark); }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--charcoal-soft);
+      line-height: 1.8;
+      margin-bottom: 2.2rem;
+      max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid var(--green-dark);
+      transition: all 0.22s;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-primary:hover { background: var(--charcoal); border-color: var(--charcoal); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid var(--charcoal);
+      transition: all 0.22s;
+    }
+    .btn-secondary:hover { background: var(--charcoal); color: var(--white); }
+    .hero-stats {
+      display: flex; gap: 2.5rem;
+      margin-top: 2.8rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+    /* HERO IMAGE GRID */
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .hero-img-main {
+      grid-column: 1 / 3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 240px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-img-main img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .hero-img-main:hover img { transform: scale(1.04); }
+    .hero-img-main .img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.2rem 1.4rem 1rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .hero-img-sm {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 150px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .hero-img-sm img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .hero-img-sm:hover img { transform: scale(1.06); }
+    .hero-img-sm .img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.8rem 1rem 0.7rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ===== WAVE ===== */
+    .wave-divider { line-height: 0; }
+    .wave-divider svg { display: block; }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 5.5rem 2rem; }
+    .section-inner { max-width: 1140px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+      line-height: 1.22;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--charcoal-soft);
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    /* ===== KATEGORI ===== */
+    .kategori { background: var(--white); padding-top: 5.5rem; }
+    .kategori-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.8rem;
+    }
+    .kat-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      position: relative;
+      height: 200px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.28s;
+    }
+    .kat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .kat-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .kat-card:hover img { transform: scale(1.08); }
+    .kat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(46,49,66,0.82) 0%, rgba(46,49,66,0.15) 60%, transparent 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+    }
+    .kat-name { color: var(--white); font-weight: 700; font-size: 0.88rem; margin-bottom: 0.2rem; }
+    .kat-count { color: rgba(255,255,255,0.65); font-size: 0.72rem; }
+
+    /* ===== ARTIKEL ===== */
+    .artikel { background: var(--cream); }
+    .artikel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.8rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .artikel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+    .art-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-decoration: none;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.28s;
+    }
+    .art-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); }
+    .art-thumb {
+      width: 100%; height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .art-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s;
+    }
+    .art-card:hover .art-thumb img { transform: scale(1.06); }
+    .art-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .art-tag {
+      display: inline-block;
+      background: var(--lavender-light);
+      color: var(--charcoal-soft);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.28rem 0.85rem;
+      border-radius: 50px;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+    .art-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      line-height: 1.42;
+      margin-bottom: 0.7rem;
+      flex: 1;
+    }
+    .art-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.2rem; }
+    .art-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      padding-top: 1rem;
+      border-top: 1px solid var(--cream-dark);
+    }
+
+    /* ===== FEATURED ARTIKEL (besar di atas) ===== */
+    .art-card.featured {
+      grid-column: 1 / 3;
+      flex-direction: row;
+    }
+    .art-card.featured .art-thumb {
+      width: 48%; height: auto; flex-shrink: 0;
+    }
+    .art-card.featured .art-title { font-size: 1.3rem; }
+    .art-card.featured .art-body { padding: 2rem; }
+
+    /* ===== TIPS ===== */
+    .tips { background: var(--lavender-light); }
+    .tips-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .tips-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 440px;
+      box-shadow: var(--shadow-lg);
+    }
+    .tips-image img { width: 100%; height: 100%; object-fit: cover; }
+    .tips-list { display: flex; flex-direction: column; gap: 1.4rem; }
+    .tip-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .tip-card:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+    .tip-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green-light);
+      line-height: 1;
+      min-width: 36px;
+    }
+    .tip-title { font-weight: 700; font-size: 0.92rem; color: var(--charcoal); margin-bottom: 0.3rem; }
+    .tip-desc { font-size: 0.81rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ===== TENTANG ===== */
+    .tentang { background: var(--charcoal); color: var(--white); }
+    .tentang-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .tentang .section-eyebrow { color: var(--green-light); }
+    .tentang .section-title { color: var(--white); }
+    .tentang .section-desc { color: rgba(255,255,255,0.68); max-width: 100%; margin-bottom: 2.2rem; }
+    .tf-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.4rem; }
+    .tf-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: rgba(123,168,152,0.18);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .tf-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .tf-text h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--white); }
+    .tf-text p { font-size: 0.81rem; color: rgba(255,255,255,0.58); line-height: 1.6; }
+    .tentang-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .tentang-photo {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .tentang-photo:first-child {
+      grid-column: 1 / 3;
+      height: 220px;
+    }
+    .tentang-photo { height: 150px; }
+    .tentang-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .tentang-photo:hover img { transform: scale(1.05); }
+
+    /* ===== QUOTE STRIP ===== */
+    .quote-strip {
+      background: linear-gradient(135deg, var(--green-dark), var(--charcoal-soft));
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .quote-strip blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-style: italic;
+      color: var(--white);
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.5;
+    }
+    .quote-strip cite { font-size: 0.82rem; color: var(--green-light); font-weight: 600; font-style: normal; }
+
+    /* ===== NEWSLETTER ===== */
+    .newsletter {
+      background: var(--cream-dark);
+      text-align: center;
+    }
+    .newsletter-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-md);
+    }
+    .newsletter-img {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .newsletter-img img { width: 100%; height: 100%; object-fit: cover; }
+    .newsletter-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--charcoal);
+      margin-bottom: 0.7rem;
+    }
+    .newsletter-box p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.8rem; line-height: 1.7; }
+    .nl-form { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+    .nl-form input {
+      flex: 1; min-width: 220px;
+      padding: 0.82rem 1.4rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--cream-dark);
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      outline: none; background: var(--cream);
+      transition: border-color 0.2s;
+    }
+    .nl-form input:focus { border-color: var(--green); }
+    .nl-form button {
+      padding: 0.82rem 1.8rem;
+      border-radius: 50px;
+      background: var(--green-dark);
+      color: var(--white);
+      border: none;
+      font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; font-family: var(--font-body);
+      transition: background 0.2s;
+    }
+    .nl-form button:hover { background: var(--charcoal); }
+
+    /* ===== KONTAK ===== */
+    .kontak { background: var(--cream); }
+    .kontak-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem; align-items: start;
+    }
+    .kontak-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 200px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .kontak-image img { width: 100%; height: 100%; object-fit: cover; }
+    .kontak-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--charcoal); margin-bottom: 0.5rem;
+    }
+    .kontak-info p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 1.8rem; }
+    .kontak-item { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    .kontak-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: 13px; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .kontak-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .kontak-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.1rem; }
+    .kontak-val { font-size: 0.9rem; font-weight: 600; color: var(--charcoal); }
+    .kontak-form {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .kontak-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.45rem; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1.1rem;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-family: var(--font-body);
+      color: var(--charcoal);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--green); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%; padding: 0.9rem;
+      background: var(--green-dark);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; font-family: var(--font-body);
+      transition: background 0.22s;
+      letter-spacing: 0.02em;
+    }
+    .btn-submit:hover { background: var(--charcoal); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1E2130;
+      color: rgba(255,255,255,0.65);
+      padding: 4rem 2rem 2rem;
+    }
+    .footer-inner { max-width: 1140px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .footer-logo img {
+      width: 30px; height: 30px;
+      border-radius: 8px; object-fit: cover;
+    }
+    .footer-logo span { color: var(--green-light); }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.75; margin-bottom: 0.8rem; }
+    .footer-note {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.6;
+    }
+    .footer-col h4 { color: var(--white); font-size: 0.85rem; font-weight: 700; margin-bottom: 1.2rem; letter-spacing: 0.05em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.5); font-size: 0.82rem;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--green-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: 0.77rem;
+    }
+    .footer-bottom a { color: var(--green-light); text-decoration: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .kategori-grid { grid-template-columns: repeat(3, 1fr); }
+      .artikel-grid { grid-template-columns: 1fr; }
+      .art-card.featured { flex-direction: column; grid-column: auto; }
+      .art-card.featured .art-thumb { width: 100%; height: 200px; }
+      .tips-layout { grid-template-columns: 1fr; }
+      .tips-image { height: 300px; }
+      .tentang-inner { grid-template-columns: 1fr; }
+      .kontak-inner { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .kategori-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#beranda" class="nav-logo">
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=64&h=64&fit=crop" alt="logo"/>
+      Tenang<span>Dulu</span>.id
+    </a>
+    <ul class="nav-links">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#artikel">Artikel</a></li>
+      <li><a href="#kategori">Kategori</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#kontak" class="nav-cta">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="beranda">
+  <div class="hero-bg"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Ruang Aman untuk Pikiran Kamu</div>
+      <h1 class="hero-title">Yuk, <em>Tenang Dulu.</em><br>Kita Ngobrol Soal<br>Mental Health.</h1>
+      <p class="hero-desc">
+        TenangDulu.id hadir sebagai teman ngobrol soal kesehatan mental — tanpa judgment, tanpa ribet. Karena pikiran yang sehat adalah hak semua orang.
+      </p>
+      <div class="hero-actions">
+        <a href="#artikel" class="btn-primary">→ Mulai Baca Artikel</a>
+        <a href="#tentang" class="btn-secondary">Tentang Kami</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Artikel</span></div>
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Kategori</span></div>
+        <div class="stat"><span class="stat-num">2K+</span><span class="stat-label">Pembaca</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-main">
+        <img src="https://images.unsplash.com/photo-1591228127791-8e2eaef098d3?w=800&h=500&fit=crop" alt="Perempuan meditasi tenang"/>
+        <div class="img-caption">Mulai dari diri sendiri — satu langkah kecil sudah cukup.</div>
+      </div>
+      <div class="hero-img-sm">
+        <img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?w=400&h=300&fit=crop" alt="Journaling"/>
+        <div class="img-caption">Journaling harian</div>
+      </div>
+      <div class="hero-img-sm">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=300&fit=crop" alt="Teman berbicara"/>
+        <div class="img-caption">Berbagi, bukan sendirian</div>
+      </div>
+    </div>
+  </div>
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
+      <path d="M0,35 C400,70 1040,0 1440,35 L1440,70 L0,70 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== KATEGORI ===== -->
+<section class="kategori" id="kategori">
+  <div class="section-inner">
+    <div class="section-eyebrow">Jelajahi Topik</div>
+    <h2 class="section-title">Apa yang Lagi Kamu<br>Butuhkan Hari Ini?</h2>
+    <div class="kategori-grid">
+      <a class="kat-card" href="#">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=400&h=400&fit=crop" alt="Stres"/>
+        <div class="kat-overlay">
+          <div class="kat-name">Stres & Kecemasan</div>
+          <div class="kat-count">12 artikel</div>
+        </div>
+      </a>
+      <a class="kat-card" href="#">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Psikologi"/>
+        <div class="kat-overlay">
+          <div class="kat-name">Psikologi Sehari-hari</div>
+          <div class="kat-count">9 artikel</div>
+        </div>
+      </a>
+      <a class="kat-card" href="#">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&h=400&fit=crop" alt="Self Care"/>
+        <div class="kat-overlay">
+          <div class="kat-name">Self-Care</div>
+          <div class="kat-count">15 artikel</div>
+        </div>
+      </a>
+      <a class="kat-card" href="#">
+        <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=400&h=400&fit=crop" alt="Cerita"/>
+        <div class="kat-overlay">
+          <div class="kat-name">Cerita & Pengalaman</div>
+          <div class="kat-count">7 artikel</div>
+        </div>
+      </a>
+      <a class="kat-card" href="#">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=400&fit=crop" alt="Mindfulness"/>
+        <div class="kat-overlay">
+          <div class="kat-name">Mindfulness</div>
+          <div class="kat-count">10 artikel</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ARTIKEL ===== -->
+<section class="artikel" id="artikel">
+  <div class="section-inner">
+    <div class="artikel-header">
+      <div>
+        <div class="section-eyebrow">Artikel Terbaru</div>
+        <h2 class="section-title">Bacaan Hangat<br>Buat Hari Kamu</h2>
+      </div>
+      <a href="#" class="btn-secondary">Lihat Semua →</a>
+    </div>
+    <div class="artikel-grid">
+
+      <!-- FEATURED -->
+      <a class="art-card featured" href="#">
+        <div class="art-thumb">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&h=500&fit=crop" alt="Overthinking"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag">Psikologi Sehari-hari</span>
+          <h3 class="art-title">Kenapa Kita Sering Overthinking? Ini Penjelasan Psikologisnya yang Perlu Kamu Tahu</h3>
+          <p class="art-desc">Overthinking bukan kelemahan karakter — ada alasan ilmiah di baliknya. Yuk pahami akarnya dan mulai kelola pikiran kamu dengan cara yang tepat.</p>
+          <div class="art-meta">
+            <span>15 Juni 2026</span>
+            <span>5 menit baca</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 3 -->
+      <a class="art-card" href="#">
+        <div class="art-thumb">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&h=400&fit=crop" alt="Meditasi"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag">Mindfulness</span>
+          <h3 class="art-title">Meditasi untuk Pemula: Mulai dari 5 Menit Sehari Saja</h3>
+          <p class="art-desc">Kamu nggak perlu jadi biksu. Cukup 5 menit dan niat yang tulus — hasilnya nyata.</p>
+          <div class="art-meta">
+            <span>25 Mei 2026</span>
+            <span>4 menit baca</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="art-card" href="#">
+        <div class="art-thumb">
+          <img src="https://images.unsplash.com/photo-1540206395-68808572332f?w=600&h=400&fit=crop" alt="Rutinitas pagi"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag">Self-Care</span>
+          <h3 class="art-title">5 Rutinitas Pagi yang Bisa Bikin Mood Kamu Lebih Stabil Sepanjang Hari</h3>
+          <p class="art-desc">Mulai hari dengan ritual kecil yang dampaknya luar biasa untuk kesehatan mentalmu.</p>
+          <div class="art-meta">
+            <span>10 Juni 2026</span>
+            <span>4 menit baca</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="art-card" href="#">
+        <div class="art-thumb">
+          <img src="https://images.unsplash.com/photo-1474176857210-7287d38d27c6?w=600&h=400&fit=crop" alt="Pernapasan"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag">Stres & Kecemasan</span>
+          <h3 class="art-title">Cara Tenang dalam 3 Menit: Teknik Pernapasan Box Breathing</h3>
+          <p class="art-desc">Teknik sederhana yang dipakai atlet & tentara untuk mengendalikan kecemasan mendadak.</p>
+          <div class="art-meta">
+            <span>5 Juni 2026</span>
+            <span>3 menit baca</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="art-card" href="#">
+        <div class="art-thumb">
+          <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?w=600&h=400&fit=crop" alt="Burnout mahasiswa"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag">Cerita & Pengalaman</span>
+          <h3 class="art-title">"Aku Pernah Burnout Pas Semester 5" — Kisah Nyata Mahasiswa</h3>
+          <p class="art-desc">Cerita nyata tentang burnout akademik dan bagaimana cara bangkit kembali pelan-pelan.</p>
+          <div class="art-meta">
+            <span>1 Juni 2026</span>
+            <span>6 menit baca</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="art-card" href="#">
+        <div class="art-thumb">
+          <img src="https://images.unsplash.com/photo-1511295742362-92c96b1cf484?w=600&h=400&fit=crop" alt="Tidur"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag">Self-Care</span>
+          <h3 class="art-title">Kenapa Tidur Cukup Bukan Kemewahan — Tapi Kebutuhan Mental</h3>
+          <p class="art-desc">Hubungan antara kualitas tidur dan kesehatan mental yang sering kita abaikan tanpa sadar.</p>
+          <div class="art-meta">
+            <span>20 Mei 2026</span>
+            <span>5 menit baca</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUOTE STRIP ===== -->
+<div class="quote-strip">
+  <blockquote>"Kesehatan mental bukan kemewahan. Ini adalah hak semua orang — termasuk kamu."</blockquote>
+  <cite>— Tim TenangDulu.id</cite>
+</div>
+
+<!-- ===== TIPS ===== -->
+<section class="tips">
+  <div class="section-inner">
+    <div class="section-eyebrow">Quick Tips</div>
+    <h2 class="section-title">Tips Kecil, Dampak Besar</h2>
+    <p class="section-desc">Hal-hal sederhana yang bisa kamu coba mulai hari ini — tanpa perlu effort besar.</p>
+    <div class="tips-layout">
+      <div class="tips-image">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=900&fit=crop" alt="Meditasi dan self care"/>
+      </div>
+      <div class="tips-list">
+        <div class="tip-card">
+          <div class="tip-num">01</div>
+          <div>
+            <div class="tip-title">Journaling 5 Menit</div>
+            <div class="tip-desc">Tulis 3 hal yang kamu syukuri hari ini. Otak kamu akan mulai terlatih fokus ke hal-hal positif di sekitarmu.</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">02</div>
+          <div>
+            <div class="tip-title">Batasi Social Media</div>
+            <div class="tip-desc">Coba screen time limit 1 jam per hari. Kamu bakal kaget betapa tenangnya pikiran tanpa scroll tanpa henti.</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">03</div>
+          <div>
+            <div class="tip-title">Gerak 15 Menit</div>
+            <div class="tip-desc">Jalan kaki, stretching, atau dance sendiri di kamar. Endorfin yang keluar akan membantu mood kamu naik.</div>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">04</div>
+          <div>
+            <div class="tip-title">Ngobrol dengan Teman</div>
+            <div class="tip-desc">Koneksi sosial adalah obat alami untuk kecemasan. Jangan terlalu lama menutup diri dari orang-orang yang peduli.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TENTANG ===== -->
+<section class="tentang" id="tentang">
+  <div class="tentang-inner">
+    <div>
+      <div class="section-eyebrow">Tentang Kami</div>
+      <h2 class="section-title">Kami Hadir Karena<br>Mental Health Itu Penting</h2>
+      <p class="section-desc">
+        TenangDulu.id lahir dari keresahan — bahwa masih banyak orang yang berjuang sendiri dengan perasaannya karena nggak tahu harus ngobrol ke mana. Kami hadir sebagai ruang yang aman, hangat, dan bebas judgment.
+      </p>
+      <div class="tf-item">
+        <div class="tf-icon">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=64&h=64&fit=crop" alt="riset"/>
+        </div>
+        <div class="tf-text">
+          <h4>Konten Berbasis Riset</h4>
+          <p>Semua artikel ditulis dengan referensi psikologi yang valid dan disajikan dengan bahasa yang mudah dicerna.</p>
+        </div>
+      </div>
+      <div class="tf-item">
+        <div class="tf-icon">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=64&h=64&fit=crop" alt="komunitas"/>
+        </div>
+        <div class="tf-text">
+          <h4>Ruang Bebas Judgment</h4>
+          <p>Kamu boleh merasa apapun di sini. Perasaanmu valid, dan kamu tidak pernah sendirian.</p>
+        </div>
+      </div>
+      <div class="tf-item">
+        <div class="tf-icon">
+          <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=64&h=64&fit=crop" alt="support"/>
+        </div>
+        <div class="tf-text">
+          <h4>Komunitas yang Supportif</h4>
+          <p>Bergabunglah dengan ribuan pembaca yang sama-sama belajar menjaga mental health setiap hari.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tentang-photos">
+      <div class="tentang-photo" style="grid-column:1/3; height:220px;">
+        <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=800&h=440&fit=crop" alt="Komunitas supportif"/>
+      </div>
+      <div class="tentang-photo" style="height:160px;">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=400&h=320&fit=crop" alt="Diskusi bersama"/>
+      </div>
+      <div class="tentang-photo" style="height:160px;">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=320&fit=crop" alt="Belajar bersama"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter">
+  <div class="newsletter-box">
+    <div class="newsletter-img">
+      <img src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=160&h=160&fit=crop" alt="Newsletter"/>
+    </div>
+    <h2>Tips Mental Health<br>Langsung ke Email Kamu</h2>
+    <p>Daftar newsletter gratis kami dan dapatkan artikel mingguan yang hangat, informatif, dan menyenangkan untuk dibaca.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="email@kamu.com"/>
+      <button type="button">Daftar Gratis</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section class="kontak" id="kontak">
+  <div class="kontak-inner">
+    <div class="kontak-info">
+      <div class="section-eyebrow">Hubungi Kami</div>
+      <h2 class="section-title">Ada yang Mau<br>Diobrolin?</h2>
+      <div class="kontak-image">
+        <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?w=600&h=400&fit=crop" alt="Kontak kami"/>
+      </div>
+      <p>Mau kerja sama, kirim tulisan, atau sekadar menyapa — inbox kami selalu terbuka untuk kamu.</p>
+      <div class="kontak-item">
+        <div class="kontak-icon">
+          <img src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=92&h=92&fit=crop" alt="Email"/>
+        </div>
+        <div>
+          <div class="kontak-label">Email</div>
+          <div class="kontak-val">inzhiyar14@gmail.com</div>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">
+          <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=92&h=92&fit=crop" alt="Instagram"/>
+        </div>
+        <div>
+          <div class="kontak-label">Instagram</div>
+          <div class="kontak-val">@ftramr</div>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">
+          <img src="https://images.unsplash.com/photo-1611605698335-8b1569810432?w=92&h=92&fit=crop" alt="Twitter"/>
+        </div>
+        <div>
+          <div class="kontak-label">Twitter / X</div>
+          <div class="kontak-val">@Ftramr</div>
+        </div>
+      </div>
+    </div>
+    <div class="kontak-form">
+      <h3>Kirim Pesan ke Kami</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Kamu</label>
+          <input type="text" placeholder="Nama lengkap"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@kamu.com"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subjek</label>
+        <input type="text" placeholder="Topik pesan kamu"/>
+      </div>
+      <div class="form-group">
+        <label>Pesan</label>
+        <textarea placeholder="Cerita apa aja, kami siap dengerin..."></textarea>
+      </div>
+      <button class="btn-submit">Kirim Pesan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=64&h=64&fit=crop" alt="logo"/>
+          Tenang<span>Dulu</span>.id
+        </a>
+        <p>Ruang aman untuk ngobrol soal kesehatan mental. Karena tenang itu bisa dipelajari, bukan hanya dirasakan.</p>
+        <p class="footer-note">⚠️ Konten di situs ini bersifat informatif dan tidak menggantikan konsultasi dengan profesional kesehatan mental.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kategori</h4>
+        <ul>
+          <li><a href="#">Stres & Kecemasan</a></li>
+          <li><a href="#">Psikologi</a></li>
+          <li><a href="#">Self-Care</a></li>
+          <li><a href="#">Mindfulness</a></li>
+          <li><a href="#">Cerita</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Website</h4>
+        <ul>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#">Artikel</a></li>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TenangDulu.id — Dibuat dengan ♥ untuk kesehatan mental Indonesia</span>
+      <span>Dihosting di <a href="#">GitHub Pages</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
